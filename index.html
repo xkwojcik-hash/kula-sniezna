@@ -194,7 +194,7 @@ const blow=()=>{$('tip').classList.add('off');blowT=1.5;sw=Math.random()<.5?.6:-
 cv.addEventListener('click',e=>{if(Math.hypot(e.clientX-X0,e.clientY-Y0-.1*R)<R*1.35)blow()});
 cv.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();blow()}});
 const menu=open=>{st.ready=!open;$('p').hidden=$('h').hidden=!open;$('open').hidden=$('tip').hidden=open;save();resize()};
-$('open').onclick=()=>menu(true);$('done').onclick=()=>{menu(false);blow();cv.focus({focusVisible:false})};
+$('open').onclick=()=>menu(true);$('done').onclick=()=>{menu(false);cv.focus({focusVisible:false})};
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 $('figs').innerHTML=Object.entries(figs).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');
 const sync=()=>{for(const b of $('figs').children)b.setAttribute('aria-pressed',b.dataset.k===st.fig);$('glit').setAttribute('aria-pressed',st.glit)};
